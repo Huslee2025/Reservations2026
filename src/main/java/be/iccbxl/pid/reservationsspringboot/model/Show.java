@@ -122,26 +122,13 @@ public class Show{
 
   public Show addRepresentation(Representation representation){
       
-    if(!this.representations.contains(representation)){
-      this.representations.add(representation);
+    if(representation != null) {
       representation.setShow(this);
     }
 
     return this;
   }
 
-  public Show removeRepresentation(Representation representation){
-
-    if(this.representations.contains(representation)){
-      this.representations.remove(representation);
-
-      if(representation.getShow() == this){
-        representation.setShow(null);
-      }
-    }
-
-    return this;
-  }
 
   public Show addArtistType(ArtistType artistType){
 

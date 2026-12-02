@@ -46,15 +46,7 @@ public class Locality {
 
   public Locality addLocation(Location location) {
 
-    if (location == null) {
-      throw new IllegalArgumentException("Le lieu est obligatoire");
-    }
-
-    if (!this.locations.contains(location)) {
-      this.locations.add(location);
-    }
-
-    if (location.getLocality() != this) {
+    if (location != null){
       location.setLocality(this);
     }
 
@@ -62,20 +54,6 @@ public class Locality {
 
   }
 
-  public Locality removeLocation(Location location) {
-
-    if (location == null) {
-      return this;
-    }
-
-    this.locations.remove(location);
-
-    if (location.getLocality() == this) {
-      location.setLocality(null);
-    }
-
-    return this;
-  }
 
   @Override
   public String toString() {

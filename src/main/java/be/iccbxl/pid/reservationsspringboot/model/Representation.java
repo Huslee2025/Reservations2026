@@ -24,7 +24,7 @@ public class Representation{
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Integer id;
 
-  @ManyToOne
+  @ManyToOne(optional=false)
   @JoinColumn(name="show_id", nullable=false)
   private Show show;
 
@@ -44,19 +44,54 @@ public class Representation{
 
   //Constructeur personnalisé
   public Representation(Show show, LocalDateTime when, Location location){
-    this.show = show;
+    setShow(show);
     this.when = when;
-    this.location = location;
+    setLocation(location);
   }
 
   //Modifier le spectacle
   public void setShow(Show show){
-    this.show =show;
+    
+    if(show == null){
+      throw new IllegalArgumentException(
+        "Le spectacle est obligatoire"
+      );
+    }
+
+    if(this.show == show){
+      return;
+    }
+
+    Show previousShow = this.show;
+    this.show = show;
+
+    if(previousShow != null){
+      previousShow.getRepresentations().remove(this);
+    }
+
+    if(!show.getRepresentations().contains(this)){
+      show.getRepresentations().add(this);
+    }
   }
 
   //Modifier le lieu
   public void setLocation(Location location){
+
+    if(this.location == location){
+      return;
+    }
+
+    Location previousLocation = this.location;
     this.location = location;
+
+    if(previousLocation != null){
+      previousLocation.getRepresentations().remove(this);
+    }
+
+    if(location != null && !location.getRepresentations().contains(this)){
+      location.getRepresentations().add(this);
+    }
+    
   }
 
   public void addRepresentationReservation(RepresentationReservation ligne){

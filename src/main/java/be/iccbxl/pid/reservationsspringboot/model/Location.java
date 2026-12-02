@@ -36,7 +36,7 @@ public class Location {
   @Column(length = 255, nullable = false)
   private String address;
 
-  @ManyToOne
+  @ManyToOne(optional = false)
   @JoinColumn(name = "locality_id", nullable = false)
   private Locality locality;
 
@@ -82,19 +82,25 @@ public class Location {
   // Modifier la localité en synchronisant les deux cotés de la relation
   public void setLocality(Locality locality) {
 
+    if(locality == null){
+      throw new IllegalArgumentException(
+        "La localité est obligatoire"
+      );
+    }
+
     if (this.locality == locality) {
       return;
     }
 
-    Locality previosuLocality = this.locality;
+    Locality previousLocality = this.locality;
     this.locality = locality;
 
-    if (previosuLocality != null) {
-      previosuLocality.removeLocation(this);
+    if (previousLocality != null) {
+      previousLocality.getLocations().remove(this);
     }
 
-    if (locality != null) {
-      locality.addLocation(this);
+    if (!locality.getLocations().contains(this)) {
+      locality.getLocations().add(this);
     }
   }
 
@@ -132,8 +138,7 @@ public class Location {
 
   public Location addRepresentation(Representation representation){
 
-    if(!this.representations.contains(representation)){
-      this.representations.add(representation);
+    if(representation != null){
       representation.setLocation(this);
     }
 
@@ -142,12 +147,8 @@ public class Location {
 
   public Location removeRepresentation(Representation representation){
 
-    if(this.representations.contains(representation)){
-      this.representations.remove(representation);
-
-      if(representation.getLocation() == this){
-        representation.setLocation(null);
-      }
+    if(representation != null && representation.getLocation() == this){
+      representation.setLocation(null);
     }
 
     return this;
