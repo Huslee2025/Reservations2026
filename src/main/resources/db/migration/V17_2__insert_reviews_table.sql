@@ -7,7 +7,7 @@ VALUES
     (2, 1, 'Un spectacle très intéressant.', 4, TRUE,
         '2026-11-21 10:15:00', '2026-11-21 10:15:00'),
 
-    (3, 2, NULL, 5, TRUE,
+    (2, 2, NULL, 5, TRUE,
         '2026-11-22 16:45:00', '2026-11-22 16:45:00'),
 
     (1, 2, 'Je suis un peu déçu par ce spectacle.', 2, TRUE,
@@ -16,5 +16,5 @@ VALUES
     (2, 3, 'Une excellente découverte !', 5, FALSE,
         '2026-11-24 11:30:00', '2026-11-24 11:30:00'),
 
-    (3, 3, NULL, 3, FALSE,
+    (1, 3, NULL, 3, FALSE,
         '2026-11-25 15:00:00', '2026-11-25 15:00:00');
