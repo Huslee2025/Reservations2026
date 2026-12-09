@@ -81,9 +81,17 @@ public class SpringSecurityConfig {
           //Consultation et gestion des rôles : ADMIN uniquement
           .requestMatchers("/roles","/roles/**").hasRole("ADMIN")
 
+          //API : consultation publique des artistes
+          .requestMatchers(HttpMethod.GET, "/api/artists","/api/artists/{id}").permitAll()
+
+          //API : opérations réservées aux administrateurs
+          .requestMatchers("/api/admin/**").hasRole("ADMIN")
+
           //Toutes les autres routes nécessitent une connexion
           .anyRequest().authenticated();
         })
+        //Authentification HTTP Basic pour les test de l'API
+        .httpBasic(Customizer.withDefaults())
         .formLogin(form -> form
             .loginPage("/login")
             .usernameParameter("login")

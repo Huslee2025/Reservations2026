@@ -3,6 +3,8 @@ package be.iccbxl.pid.reservationsspringboot.model;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -36,6 +38,7 @@ public class Artist {
   @Size(min = 2, max = 60, message = "The lastname must be between 2 and 60 characters long.")
   private String lastname;
 
+  @JsonIgnore
   @ManyToMany(mappedBy = "artists")
   @Setter(AccessLevel.NONE)
   private List<Type> types = new ArrayList<>();
