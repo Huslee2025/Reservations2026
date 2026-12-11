@@ -30,12 +30,12 @@ public class ArtistService {
   }
 
   @PreAuthorize("hasRole('ADMIN')")
-  public void addArtist(Artist artist) {
-    artistRepository.save(artist);
+  public Artist addArtist(Artist artist) {
+    return artistRepository.save(artist);
   }
 
   @PreAuthorize("hasRole('ADMIN')")
-  public void updateArtist(Integer id, Artist artist) {
+  public Artist updateArtist(Integer id, Artist artist) {
 
     Artist existing = artistRepository.findById(id).orElse(null);
 
@@ -46,7 +46,7 @@ public class ArtistService {
     existing.setFirstname(artist.getFirstname());
     existing.setLastname(artist.getLastname());
 
-    artistRepository.save(existing);
+    return artistRepository.save(existing);
   }
 
   @PreAuthorize("hasRole('ADMIN')")
